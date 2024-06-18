@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        <%= title %>
+    </title>
+    <style>
+        .loader {
+            --dim: 3rem;
+            width: var(--dim);
+            height: var(--dim);
+            position: relative;
+            animation: spin988 2s linear infinite;
+            margin: auto;
+        }
+
+        .loader .circle {
+            --color: #333;
+            --dim: 1.2rem;
+            width: var(--dim);
+            height: var(--dim);
+            background-color: var(--color);
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        .loader .circle:nth-child(1) {
+            top: 0;
+            left: 0;
+        }
+
+        .loader .circle:nth-child(2) {
+            top: 0;
+            right: 0;
+        }
+
+        .loader .circle:nth-child(3) {
+            bottom: 0;
+            left: 0;
+        }
+
+        .loader .circle:nth-child(4) {
+            bottom: 0;
+            right: 0;
+        }
+
+        @keyframes spin988 {
+            0% {
+                transform: scale(1) rotate(0);
+            }
+
+            20%, 25% {
+                transform: scale(1.3) rotate(90deg);
+            }
+
+            45%, 50% {
+                transform: scale(1) rotate(180deg);
+            }
+
+            70%, 75% {
+                transform: scale(1.3) rotate(270deg);
+            }
+
+            95%, 100% {
+                transform: scale(1) rotate(360deg);
+            }
+        }
+
+        #content {
+            display: none;
+        }
+
+        #button-loader {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+    </style>
+    <link rel="stylesheet" href="../src/output.css">
+</head>
+
+<body class="bg-gray-100 flex items-center flex-col justify-center h-screen">
+    <div id="loader" class="loader">
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+    </div>
+
+    <% if (message) { %>
+    <p><%= message.message %></p>
+    <% } %>
+
+    <div id="content" class="bg-white p-6 rounded-lg shadow-lg text-center">
+        <p class="text-lg font-semibold mb-4">What do you want ??</p>
+        <div class="space-x-4">
+            <a href="#" id="registerBtn" class="text-blue-500 hover:text-blue-900 font-medium">Register?</a>
+            <a href="#" id="loginBtn" class="text-blue-500 hover:text-blue-700 font-medium">Login?</a>
+        </div>
+    </div>
+
+    <!-- Additional loader for button clicks -->
+    <div id="button-loader" class="loader">
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            window.addEventListener("load", function() {
+                document.getElementById("loader").style.display = "none";
+                document.getElementById("content").style.display = "block";
+            });
+
+            function simulateLoadingAndNavigate(buttonId, url) {
+                document.getElementById(buttonId).addEventListener('click', function(e) {
+                    e.preventDefault();
+                    document.getElementById("button-loader").style.display = "block";
+                document.getElementById("content").style.display = "none";
+
+                    setTimeout(function() {
+                        document.getElementById("button-loader").style.display = "none";
+                document.getElementById("content").style.display = "block";
+                        window.location.href = url;
+                    }, 2000); // 2 seconds delay
+                });
+            }
+
+            simulateLoadingAndNavigate('registerBtn', '/register');
+            simulateLoadingAndNavigate('loginBtn', '/login');
+        });
+    </script>
+</body>
+
+</html>

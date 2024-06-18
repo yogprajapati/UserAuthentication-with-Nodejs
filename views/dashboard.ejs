@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User (<%= user.username %>)</title>
+</head>
+
+<body>
+    <% if (user) { %>
+        <h1>Welcome <%= user.username %>
+        <p>Here are some details</p>
+        <b>Email : </b> <u>
+            <%= user.email %>
+        </u>
+        <u>
+            <%= %>
+        </u>
+    <% } %>
+    
+    <div class="container">
+        <form action="/logout" method="post">
+        you can logout by clicking on this input button
+        <button type="submit">Logout</button>
+    </form>
+    </div>
+</body>
+
+</html>
